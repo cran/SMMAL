@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+
+
+<title>SMMAL_vignette</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">SMMAL_vignette</h1>
+
+
+
+<div id="introduction" class="section level2">
+<h2>Introduction</h2>
+<p>This vignette demonstrates how to use the SMMAL package to estimate
+the Average Treatment Effect (ATE) using semi-supervised machine
+learning. We provide an example dataset and walk through the required
+input format and function usage.</p>
+</div>
+<div id="import-sample-data." class="section level2">
+<h2>Import Sample data.</h2>
+<p>Sample data contain 1000 observations with 60% of Y and A missing at
+random. Y is the outcome. A is the treatment indicator. X are the
+covariates. S are the surrogates.</p>
+<p>For the sample data, missingness occurs at random and is encoded as
+NA. This package can handle datasets with a high proportion of missing
+values, but it requires a sufficiently large sample size to ensure that
+each fold in cross-validation contains at least 20 labeled
+observations.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(SMMAL)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a>file_path <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;sample_data_withmissing.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;SMMAL&quot;</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a>dat <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(file_path)</span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a>file_path2 <span class="ot">&lt;-</span> <span class="fu">system.file</span>(<span class="st">&quot;extdata&quot;</span>, <span class="st">&quot;semi_supervised_data.rds&quot;</span>, <span class="at">package =</span> <span class="st">&quot;SMMAL&quot;</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a>data_loaded <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(file_path2)</span></code></pre></div>
+</div>
+<div id="prepare-inputs" class="section level2">
+<h2>Prepare Inputs</h2>
+<p>Input file S and X needs to be data frame, even if they are
+vectors.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>  <span class="co"># Y and A are numeric vector </span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>  Y <span class="ot">&lt;-</span> dat<span class="sc">$</span>Y</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>  A <span class="ot">&lt;-</span> dat<span class="sc">$</span>A</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>  </span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>  <span class="co"># S and X needs to be data frame</span></span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a>  S <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(dat<span class="sc">$</span>S)</span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(dat<span class="sc">$</span>X)</span></code></pre></div>
+</div>
+<div id="estimate-ate-with-smmal-output" class="section level2">
+<h2>Estimate ATE with SMMAL &amp; Output</h2>
+<p>Users can choose which model to use for the nuisance functions by
+setting the cf_model parameter. If no cf_model is indicated, the default
+value is “bspline”.</p>
+<p>After cross-validation and prediction, the best-performing model is
+selected based on the lowest cross-entropy (log loss). Users can control
+how many folds are used in cross-validation by setting the nfold
+parameter. If no nfold is indicated, the default value is 5.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a> SMMAL_output1 <span class="ot">&lt;-</span> <span class="fu">SMMAL</span>(<span class="at">Y=</span>Y,<span class="at">A=</span>A,<span class="at">S=</span>S,<span class="at">X=</span>X)</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a> <span class="fu">print</span>(SMMAL_output1)</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a><span class="co">#&gt; $est</span></span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a><span class="co">#&gt; [1] 0.1048938</span></span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; $se</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.04907399</span></span></code></pre></div>
+<p>Other options for cf_model are “xgboost”</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>SMMAL_output2 <span class="ot">&lt;-</span> <span class="fu">SMMAL</span>(<span class="at">Y=</span>Y,<span class="at">A=</span>A,<span class="at">S=</span>S,<span class="at">X=</span>X,<span class="at">cf_model=</span> <span class="st">&quot;xgboost&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a><span class="fu">print</span>(SMMAL_output2)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a><span class="co">#&gt; $est</span></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a><span class="co">#&gt; [1] 0.09174881</span></span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a><span class="co">#&gt; $se</span></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.05081966</span></span></code></pre></div>
+<p>or “random forest”</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>SMMAL_output3 <span class="ot">&lt;-</span> <span class="fu">SMMAL</span>(<span class="at">Y=</span>Y,<span class="at">A=</span>A,<span class="at">S=</span>S,<span class="at">X=</span>X,<span class="at">cf_model=</span> <span class="st">&quot;randomforest&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a><span class="fu">print</span>(SMMAL_output3)</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt; $est</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; [1] 0.09918991</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; $se</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.05248152</span></span></code></pre></div>
+<p>or “glm”</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a> SMMAL_output4 <span class="ot">&lt;-</span> <span class="fu">SMMAL</span>(<span class="at">Y=</span>Y,<span class="at">A=</span>A,<span class="at">S=</span>S,<span class="at">X=</span>X, <span class="at">cf_model=</span> <span class="st">&quot;glm&quot;</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a> <span class="fu">print</span>(SMMAL_output4)</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; $est</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; [1] 0.1341408</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; $se</span></span>
+<span id="cb6-7"><a href="#cb6-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.05347756</span></span></code></pre></div>
+</div>
+<div id="using-your-own-custom_model_fun" class="section level2">
+<h2>Using Your Own custom_model_fun</h2>
+<p>Users may customize the feature‐selection or penalization strategy by
+supplying their own function through the custom_model_fun argument. To
+do so, pass a function that meets these requirements:</p>
+<ol style="list-style-type: decimal">
+<li>Function Signature It must accept exactly these arguments (in this
+order): X, Y, foldid_labelled, sub_set, labeled_indices, nfold,
+log_loss</li>
+</ol>
+<p>(X, Y, foldid_labelled, sub_set, labeled_indices, and nfold are used
+internally by SMMAL to partition and fit the data.)</p>
+<p>(log_loss is a function for computing cross‐entropy (log‐loss). Your
+function should call log_loss(true_labels, predicted_probs) to evaluate
+each tuning parameter.)</p>
+<ol start="2" style="list-style-type: decimal">
+<li>Return Value It must return a list of length equal to the number of
+“ridge” penalty values defined in param_fun(). Each element of that list
+should be a numeric vector of length n containing out‐of‐fold predicted
+probabilities for all observations—i.e., it should stack together
+predictions from every held‐out fold (no NA values, except where Y is
+genuinely missing).</li>
+</ol>
+<p>Below is an example showing how to plug in the packaged
+SMMAL_ada_lasso() as custom_model_fun. In practice, you could substitute
+any function with the same signature and return type:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a> SMMAL_output5 <span class="ot">&lt;-</span> <span class="fu">SMMAL</span>(<span class="at">Y=</span>Y,<span class="at">A=</span>A,<span class="at">S=</span>S,<span class="at">X=</span>X, <span class="at">custom_model_fun =</span> SMMAL_ada_lasso)</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a> <span class="fu">print</span>(SMMAL_output5)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; $est</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; [1] 0.1280551</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt; $se</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; [1] 0.05729187</span></span></code></pre></div>
+<div id="understanding-smmal_ada_lasso" class="section level3">
+<h3>Understanding SMMAL_ada_lasso</h3>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>SMMAL_ada_lasso</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt; function (X, Y, X_full, foldid, foldid_labelled, sub_set, labeled_indices, </span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt;     nfold, log_loss) </span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; {</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;     fold_predictions &lt;- NULL</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt;     param_grid &lt;- param_fun()</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt;     ridge_list &lt;- param_grid$ridge</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt;     lambda_list &lt;- param_grid$lambda</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt;     fold_predictions &lt;- vector(&quot;list&quot;, length(ridge_list) * length(lambda_list))</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt;     for (r in seq_along(ridge_list)) {</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt;         ridge_val &lt;- ridge_list[[r]]</span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt;         for (i in seq_along(lambda_list)) {</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt;             lambda &lt;- lambda_list[[i]]</span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt;             ridge_fit_all &lt;- glmnet::glmnet(X, Y, lambda = ridge_val, </span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt;                 alpha = 0, family = &quot;binomial&quot;)</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt;             ridge_coef &lt;- as.numeric(coef(ridge_fit_all))[-1]</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt;             penalty_factors &lt;- 1/(abs(ridge_coef) + 1e-04)</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt;             all_preds_matrix &lt;- matrix(NA, nrow = length(foldid), </span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt;                 ncol = 1)</span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt;             for (ifold in seq_len(nfold)) {</span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt;                 trainpos &lt;- which((foldid_labelled != ifold) &amp; </span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt;                   sub_set[labeled_indices])</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt;                 testpos &lt;- which(foldid == ifold)</span></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co">#&gt;                 X_train &lt;- as.matrix(X[trainpos, , drop = FALSE])</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co">#&gt;                 Y_train &lt;- as.numeric(Y[trainpos])</span></span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a><span class="co">#&gt;                 X_test &lt;- as.matrix(X_full[testpos, , drop = FALSE])</span></span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="co">#&gt;                 valid_idx &lt;- which(!is.na(Y_train))</span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co">#&gt;                 X_train &lt;- X_train[valid_idx, , drop = FALSE]</span></span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a><span class="co">#&gt;                 Y_train &lt;- Y_train[valid_idx]</span></span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a><span class="co">#&gt;                 fit &lt;- glmnet::glmnet(X_train, Y_train, lambda = lambda, </span></span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a><span class="co">#&gt;                   alpha = 1, family = &quot;binomial&quot;, penalty.factor = penalty_factors, </span></span>
+<span id="cb8-32"><a href="#cb8-32" tabindex="-1"></a><span class="co">#&gt;                   maxit = 1e+06)</span></span>
+<span id="cb8-33"><a href="#cb8-33" tabindex="-1"></a><span class="co">#&gt;                 preds &lt;- predict(fit, newx = X_test, type = &quot;response&quot;)</span></span>
+<span id="cb8-34"><a href="#cb8-34" tabindex="-1"></a><span class="co">#&gt;                 all_preds_matrix[testpos, ] &lt;- preds</span></span>
+<span id="cb8-35"><a href="#cb8-35" tabindex="-1"></a><span class="co">#&gt;             }</span></span>
+<span id="cb8-36"><a href="#cb8-36" tabindex="-1"></a><span class="co">#&gt;             fold_predictions[[(r - 1) * length(lambda_list) + </span></span>
+<span id="cb8-37"><a href="#cb8-37" tabindex="-1"></a><span class="co">#&gt;                 i]] &lt;- all_preds_matrix</span></span>
+<span id="cb8-38"><a href="#cb8-38" tabindex="-1"></a><span class="co">#&gt;         }</span></span>
+<span id="cb8-39"><a href="#cb8-39" tabindex="-1"></a><span class="co">#&gt;     }</span></span>
+<span id="cb8-40"><a href="#cb8-40" tabindex="-1"></a><span class="co">#&gt;     return(fold_predictions)</span></span>
+<span id="cb8-41"><a href="#cb8-41" tabindex="-1"></a><span class="co">#&gt; }</span></span>
+<span id="cb8-42"><a href="#cb8-42" tabindex="-1"></a><span class="co">#&gt; &lt;bytecode: 0x00000253d775deb8&gt;</span></span>
+<span id="cb8-43"><a href="#cb8-43" tabindex="-1"></a><span class="co">#&gt; &lt;environment: namespace:SMMAL&gt;</span></span></code></pre></div>
+</div>
+<div id="input-of-smmal_ada_lasso" class="section level3">
+<h3>Input of SMMAL_ada_lasso</h3>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">str</span>(data_loaded)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co">#&gt; List of 9</span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt;  $ X              : num [1:400, 1:50] 0.672 0.056 0.108 0.142 0.371 ...</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt;   ..- attr(*, &quot;dimnames&quot;)=List of 2</span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;   .. ..$ : chr [1:400] &quot;1&quot; &quot;2&quot; &quot;3&quot; &quot;4&quot; ...</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt;   .. ..$ : chr [1:50] &quot;X&quot; &quot;V2&quot; &quot;V3&quot; &quot;V4&quot; ...</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt;  $ Y              : int [1:400] 0 0 0 0 1 0 0 1 1 0 ...</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt;  $ X_full         : num [1:1000, 1:50] 0.672 0.056 0.108 0.142 0.732 ...</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt;   ..- attr(*, &quot;dimnames&quot;)=List of 2</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt;   .. ..$ : NULL</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt;   .. ..$ : chr [1:50] &quot;X&quot; &quot;V2&quot; &quot;V3&quot; &quot;V4&quot; ...</span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt;  $ foldid         : num [1:1000] 1 4 5 3 2 3 1 4 4 5 ...</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt;  $ foldid_labelled: num [1:400] 1 4 5 3 1 4 5 2 2 3 ...</span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt;  $ sub_set        : logi [1:400] TRUE TRUE TRUE TRUE TRUE TRUE ...</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt;  $ labeled_indices: int [1:400] 1 2 3 4 7 9 12 15 17 18 ...</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt;  $ nfold          : num 5</span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt;  $ log_loss       :function (y_true, y_pred)  </span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt;   ..- attr(*, &quot;srcref&quot;)= &#39;srcref&#39; int [1:8] 1 15 5 3 15 3 1 5</span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt;   .. ..- attr(*, &quot;srcfile&quot;)=Classes &#39;srcfilecopy&#39;, &#39;srcfile&#39; &lt;environment: 0x00000253d568a9d0&gt;</span></span></code></pre></div>
+<p>Input: X, Y, foldid_labelled, sub_set, labeled_indices, nfold,
+log_loss</p>
+<p>X: The full matrix of predictors for labelled observations</p>
+<p>Y: Outcome vector of length n, binary, may contain NA for unlabeled
+rows.</p>
+<p>X_full: The full matrix of predictors for all observations.</p>
+<p>foldid: A vector assigning each observation (labelled or unlabelled)
+to a fold.</p>
+<p>foldid_labelled: Integer vector assigning labeled rows to CV folds (1
+to nfold); NA for unlabeled.</p>
+<p>sub_set: Logical or integer vector indicating rows included in
+supervised CV.</p>
+<p>labeled_indices: Indices of labeled observations (where Y is not
+missing).</p>
+<p>nfold: Number of cross-validation folds (e.g., 5 or 10).</p>
+<p>log_loss: Function that computes log-loss: log_loss(true_labels,
+pred_probs) returns a single numeric.</p>
+</div>
+<div id="demonstration-of-how-to-run-smmal_ada_lasso-output-of-smmal_ada_lasso" class="section level3">
+<h3>Demonstration of how to run SMMAL_ada_lasso &amp; Output of
+SMMAL_ada_lasso</h3>
+<p>Output:fold_predictions</p>
+<p>When you use SMMAL_ada_lasso() as a custom_model_fun, it returns a
+list of numeric vectors where each element is a numeric vector of length
+equal to the total number of observations, containing the
+cross-validated predicted probabilities for the corresponding ridge
+value.</p>
+<p>Below is a sample run &amp; output of SMMAL_ada_lasso</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>SMMAL_fold_predictions <span class="ot">&lt;-</span><span class="fu">SMMAL_ada_lasso</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a>  <span class="at">X =</span> data_loaded<span class="sc">$</span>X,</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a>  <span class="at">Y =</span> data_loaded<span class="sc">$</span>Y,</span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a>  <span class="at">X_full =</span> data_loaded<span class="sc">$</span>X_full,</span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a>  <span class="at">foldid =</span> data_loaded<span class="sc">$</span>foldid,</span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a>  <span class="at">foldid_labelled =</span> data_loaded<span class="sc">$</span>foldid_labelled,</span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a>  <span class="at">sub_set =</span> data_loaded<span class="sc">$</span>sub_set,</span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a>  <span class="at">labeled_indices =</span> data_loaded<span class="sc">$</span>labeled_indices,</span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a>  <span class="at">nfold =</span> data_loaded<span class="sc">$</span>nfold,</span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a>  <span class="at">log_loss =</span> data_loaded<span class="sc">$</span>log_loss</span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a>)</span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="fu">str</span>(SMMAL_fold_predictions)</span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; List of 100</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.485 0.486 0.439 0.359 0.442 ...</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.482 0.53 0.421 0.369 0.426 ...</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.485 0.548 0.41 0.38 0.425 ...</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.496 0.566 0.408 0.393 0.434 ...</span></span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.51 0.583 0.4 0.402 0.439 ...</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.525 0.602 0.395 0.409 0.441 ...</span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.54 0.61 0.399 0.415 0.447 ...</span></span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.559 0.611 0.409 0.423 0.455 ...</span></span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.58 0.607 0.42 0.431 0.463 ...</span></span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.588 0.603 0.438 0.434 0.474 ...</span></span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.598 0.602 0.46 0.443 0.484 ...</span></span>
+<span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.61 0.603 0.485 0.461 0.482 ...</span></span>
+<span id="cb10-27"><a href="#cb10-27" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.623 0.603 0.514 0.48 0.483 ...</span></span>
+<span id="cb10-28"><a href="#cb10-28" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.637 0.601 0.525 0.498 0.494 ...</span></span>
+<span id="cb10-29"><a href="#cb10-29" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.647 0.594 0.538 0.517 0.508 ...</span></span>
+<span id="cb10-30"><a href="#cb10-30" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.648 0.584 0.552 0.534 0.519 ...</span></span>
+<span id="cb10-31"><a href="#cb10-31" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.642 0.578 0.563 0.543 0.526 ...</span></span>
+<span id="cb10-32"><a href="#cb10-32" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.628 0.577 0.567 0.562 0.533 ...</span></span>
+<span id="cb10-33"><a href="#cb10-33" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.621 0.575 0.572 0.581 0.54 ...</span></span>
+<span id="cb10-34"><a href="#cb10-34" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.613 0.575 0.574 0.581 0.549 ...</span></span>
+<span id="cb10-35"><a href="#cb10-35" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.475 0.404 0.469 0.353 0.455 ...</span></span>
+<span id="cb10-36"><a href="#cb10-36" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.485 0.443 0.448 0.359 0.451 ...</span></span>
+<span id="cb10-37"><a href="#cb10-37" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.49 0.484 0.429 0.369 0.45 ...</span></span>
+<span id="cb10-38"><a href="#cb10-38" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.494 0.526 0.412 0.381 0.436 ...</span></span>
+<span id="cb10-39"><a href="#cb10-39" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.499 0.557 0.406 0.394 0.431 ...</span></span>
+<span id="cb10-40"><a href="#cb10-40" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.514 0.576 0.4 0.404 0.437 ...</span></span>
+<span id="cb10-41"><a href="#cb10-41" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.529 0.595 0.391 0.41 0.441 ...</span></span>
+<span id="cb10-42"><a href="#cb10-42" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.545 0.612 0.395 0.412 0.447 ...</span></span>
+<span id="cb10-43"><a href="#cb10-43" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.563 0.614 0.404 0.42 0.454 ...</span></span>
+<span id="cb10-44"><a href="#cb10-44" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.581 0.609 0.415 0.428 0.462 ...</span></span>
+<span id="cb10-45"><a href="#cb10-45" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.591 0.605 0.433 0.433 0.474 ...</span></span>
+<span id="cb10-46"><a href="#cb10-46" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.601 0.603 0.455 0.442 0.484 ...</span></span>
+<span id="cb10-47"><a href="#cb10-47" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.613 0.604 0.476 0.46 0.482 ...</span></span>
+<span id="cb10-48"><a href="#cb10-48" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.627 0.604 0.509 0.482 0.48 ...</span></span>
+<span id="cb10-49"><a href="#cb10-49" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.642 0.603 0.523 0.5 0.489 ...</span></span>
+<span id="cb10-50"><a href="#cb10-50" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.651 0.596 0.536 0.519 0.504 ...</span></span>
+<span id="cb10-51"><a href="#cb10-51" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.652 0.586 0.549 0.537 0.518 ...</span></span>
+<span id="cb10-52"><a href="#cb10-52" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.65 0.579 0.561 0.541 0.525 ...</span></span>
+<span id="cb10-53"><a href="#cb10-53" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.637 0.577 0.566 0.559 0.532 ...</span></span>
+<span id="cb10-54"><a href="#cb10-54" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.622 0.575 0.571 0.579 0.539 ...</span></span>
+<span id="cb10-55"><a href="#cb10-55" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.48 0.455 0.436 0.384 0.468 ...</span></span>
+<span id="cb10-56"><a href="#cb10-56" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.502 0.493 0.409 0.397 0.459 ...</span></span>
+<span id="cb10-57"><a href="#cb10-57" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.525 0.535 0.396 0.407 0.452 ...</span></span>
+<span id="cb10-58"><a href="#cb10-58" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.539 0.578 0.386 0.413 0.447 ...</span></span>
+<span id="cb10-59"><a href="#cb10-59" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.557 0.614 0.385 0.416 0.445 ...</span></span>
+<span id="cb10-60"><a href="#cb10-60" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.575 0.62 0.391 0.419 0.45 ...</span></span>
+<span id="cb10-61"><a href="#cb10-61" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.596 0.616 0.402 0.423 0.458 ...</span></span>
+<span id="cb10-62"><a href="#cb10-62" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.6 0.611 0.418 0.431 0.471 ...</span></span>
+<span id="cb10-63"><a href="#cb10-63" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.607 0.608 0.442 0.441 0.48 ...</span></span>
+<span id="cb10-64"><a href="#cb10-64" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.619 0.607 0.459 0.456 0.478 ...</span></span>
+<span id="cb10-65"><a href="#cb10-65" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.634 0.607 0.483 0.476 0.475 ...</span></span>
+<span id="cb10-66"><a href="#cb10-66" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.649 0.606 0.514 0.502 0.477 ...</span></span>
+<span id="cb10-67"><a href="#cb10-67" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.657 0.6 0.532 0.523 0.491 ...</span></span>
+<span id="cb10-68"><a href="#cb10-68" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.659 0.59 0.545 0.54 0.507 ...</span></span>
+<span id="cb10-69"><a href="#cb10-69" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.661 0.582 0.559 0.542 0.521 ...</span></span>
+<span id="cb10-70"><a href="#cb10-70" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.651 0.579 0.565 0.556 0.53 ...</span></span>
+<span id="cb10-71"><a href="#cb10-71" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.638 0.576 0.569 0.573 0.537 ...</span></span>
+<span id="cb10-72"><a href="#cb10-72" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.622 0.575 0.574 0.581 0.545 ...</span></span>
+<span id="cb10-73"><a href="#cb10-73" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.609 0.575 0.574 0.581 0.554 ...</span></span>
+<span id="cb10-74"><a href="#cb10-74" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.609 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-75"><a href="#cb10-75" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.564 0.575 0.376 0.42 0.468 ...</span></span>
+<span id="cb10-76"><a href="#cb10-76" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.598 0.606 0.374 0.422 0.466 ...</span></span>
+<span id="cb10-77"><a href="#cb10-77" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.615 0.616 0.381 0.431 0.472 ...</span></span>
+<span id="cb10-78"><a href="#cb10-78" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.62 0.622 0.393 0.436 0.471 ...</span></span>
+<span id="cb10-79"><a href="#cb10-79" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.623 0.619 0.419 0.441 0.475 ...</span></span>
+<span id="cb10-80"><a href="#cb10-80" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.63 0.614 0.434 0.454 0.472 ...</span></span>
+<span id="cb10-81"><a href="#cb10-81" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.645 0.611 0.451 0.471 0.468 ...</span></span>
+<span id="cb10-82"><a href="#cb10-82" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.662 0.611 0.479 0.497 0.465 ...</span></span>
+<span id="cb10-83"><a href="#cb10-83" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.664 0.602 0.514 0.527 0.479 ...</span></span>
+<span id="cb10-84"><a href="#cb10-84" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.666 0.593 0.538 0.538 0.492 ...</span></span>
+<span id="cb10-85"><a href="#cb10-85" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.669 0.584 0.553 0.543 0.506 ...</span></span>
+<span id="cb10-86"><a href="#cb10-86" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.662 0.58 0.561 0.555 0.52 ...</span></span>
+<span id="cb10-87"><a href="#cb10-87" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.652 0.578 0.567 0.572 0.532 ...</span></span>
+<span id="cb10-88"><a href="#cb10-88" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.64 0.576 0.571 0.581 0.542 ...</span></span>
+<span id="cb10-89"><a href="#cb10-89" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.624 0.575 0.574 0.581 0.551 ...</span></span>
+<span id="cb10-90"><a href="#cb10-90" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.61 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-91"><a href="#cb10-91" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.609 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-92"><a href="#cb10-92" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.609 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-93"><a href="#cb10-93" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.609 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-94"><a href="#cb10-94" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.609 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-95"><a href="#cb10-95" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.582 0.556 0.393 0.429 0.493 ...</span></span>
+<span id="cb10-96"><a href="#cb10-96" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.595 0.575 0.377 0.433 0.491 ...</span></span>
+<span id="cb10-97"><a href="#cb10-97" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.604 0.591 0.37 0.438 0.488 ...</span></span>
+<span id="cb10-98"><a href="#cb10-98" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.623 0.604 0.37 0.442 0.486 ...</span></span>
+<span id="cb10-99"><a href="#cb10-99" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.639 0.61 0.388 0.447 0.48 ...</span></span>
+<span id="cb10-100"><a href="#cb10-100" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.644 0.62 0.405 0.453 0.472 ...</span></span>
+<span id="cb10-101"><a href="#cb10-101" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.652 0.623 0.419 0.463 0.463 ...</span></span>
+<span id="cb10-102"><a href="#cb10-102" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.666 0.619 0.436 0.485 0.458 ...</span></span>
+<span id="cb10-103"><a href="#cb10-103" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.668 0.607 0.465 0.513 0.463 ...</span></span>
+<span id="cb10-104"><a href="#cb10-104" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.67 0.598 0.497 0.527 0.477 ...</span></span>
+<span id="cb10-105"><a href="#cb10-105" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.673 0.588 0.533 0.537 0.49 ...</span></span>
+<span id="cb10-106"><a href="#cb10-106" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.673 0.581 0.555 0.546 0.503 ...</span></span>
+<span id="cb10-107"><a href="#cb10-107" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.664 0.58 0.561 0.561 0.518 ...</span></span>
+<span id="cb10-108"><a href="#cb10-108" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.653 0.578 0.567 0.578 0.53 ...</span></span>
+<span id="cb10-109"><a href="#cb10-109" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.642 0.577 0.571 0.582 0.543 ...</span></span>
+<span id="cb10-110"><a href="#cb10-110" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.628 0.576 0.574 0.581 0.553 ...</span></span>
+<span id="cb10-111"><a href="#cb10-111" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.615 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-112"><a href="#cb10-112" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.609 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-113"><a href="#cb10-113" tabindex="-1"></a><span class="co">#&gt;  $ : num [1:1000, 1] 0.609 0.575 0.574 0.581 0.559 ...</span></span>
+<span id="cb10-114"><a href="#cb10-114" tabindex="-1"></a><span class="co">#&gt;   [list output truncated]</span></span></code></pre></div>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
